@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartRevive AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Recover More Shopify Carts with AI</h1>
+    <p>Turn abandoned checkouts into recovered revenue using personalized email + SMS sequences.</p>
+    <form id="waitlist-form">
+      <input id="email" type="email" placeholder="you@store.com" required />
+      <button type="submit">Join Waitlist</button>
+    </form>
+    <p id="result"></p>
+  </header>
+
+  <section>
+    <h2>Plans</h2>
+    <div class="cards">
+      {% for plan in plans %}
+      <article class="card">
+        <h3>{{ plan.name }}</h3>
+        <p class="price">${{ plan.price_monthly }}/mo</p>
+        <ul>
+          <li>{{ plan.message_limit }} messages/month</li>
+          <li>{{ plan.recoveries_tracked }} recoveries tracked</li>
+          <li>{{ plan.best_for }}</li>
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('waitlist-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      document.getElementById('result').textContent = data.message || data.error;
+    });
+  </script>
+</body>
+</html>
